@@ -1,8 +1,43 @@
+import React, { useState, useEffect } from "react";
+import api from "../../services/api";
 
 import MenuFuncionario from "../MenuFuncionario/MenuFuncionario"
 
 
 const ListarProduto = () => {
+
+    // useState: é um hook do React que serve para armazenar e controlar o estado de um componente (variáveis)
+    // ele permite que você declare variáveis que lembram valores entre renderizações do componente
+
+    // Composição const [nome da variável, função para alterar o valor da variável] = (valor inicial da variável)
+    // Exemplo: Quero declarar uma variável numero cujo valor inicie com 0
+    // const [numero, setNumero] = useState(0)
+    // Para nossa aplicativo, preciso de uma array de produtos iniciando com um array vazio
+    // Por quê?? o objetivo é que esse array seja preenchido com os produtos que vem da API - BACK-END
+    // no momento em que a página for "carregada"
+
+    const [produtos, setProdutos] = useState([])
+
+    // useEffect: é um hook do React que serve para executar códigos que ficam fora do controle direto da renderização
+    // visual, os chamados "efeitos colaterais"
+    // Exemplo: buscar dados de uma API, configurar cronômetros, fazer algo quando o usuário aperta uma tecla,
+    // aplicar o MODO Escuro na página
+
+    // Em nossa página, vamos utilizar para acessar a API-BACK END e carregar nossa tabela de produtos toda vez
+    // que a página for carregada.
+
+    // useEffect( função que será executada, [quando esse valor for alterado a função é chamada novamente] )
+    // obs: [] manter vazio, quando você quiser que o seu código rode exatamente uma única vez, logo após o componente
+    // aparecer na tela pela primeira vez
+    // Resumindo :) Execute isso quando a página carregar e depois "ignore", não importa o que mude na tela!
+
+    useEffect(() => {
+        api
+            .get("/produtos")
+            .then((response) => {})
+            .catch((error) => {})
+
+    }, [])
 
     const arrayProdutos = [
         {
