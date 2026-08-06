@@ -9,7 +9,7 @@ const ListarCategoria = () => {
         <div className="container">
             <MenuFuncionario/>
             
-            # Listar Categorias
+           <p>Listar Categorias do Produto</p>
 
         </div>
     )

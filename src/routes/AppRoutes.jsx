@@ -10,6 +10,7 @@ import {
 
 import HomeFuncionario from '../pages/HomeFuncionario/HomeFuncionario'
 import ListarProduto from '../pages/ListarProduto/ListarProduto'
+import ListarCategoria from '../pages/ListarCategoria/ListarCategoria'
 
 // BrowserRouter : Navegação utilizando a tag html <a></a> com href "Sempre recarrega a página completa"
 // HashRouter: Navegação utilizando o componente <Link></Link> do react-router-dom "Recarrega só o necessário"
@@ -34,6 +35,11 @@ const AppRoutes = () => {
                              <Route 
                                 path="/produtos"
                                 element={<ListarProduto/>}
+                             />
+
+                             <Route 
+                                path="/categorias"
+                                element={<ListarCategoria/>}
                              />
 
                       </Routes>
