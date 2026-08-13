@@ -51,7 +51,6 @@ const MenuFuncionario = () => {
                  Categorias
               </Link>
             </li>
-            
             <li className="nav-item">
               <Link
                to="/estoques"
